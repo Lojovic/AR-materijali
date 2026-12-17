@@ -84,7 +84,7 @@ parseDimacs :: String -> (Int, CNF)
 parseDimacs input = (atomCount, splitClauses (map read literals))
     where
         relevantLines = [words line | line <- lines input
-                                    , not (null (words line)
+                                    , not (null (words line))
                                     , head (words line) /= "c"
                                     )]
 
